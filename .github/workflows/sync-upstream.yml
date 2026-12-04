@@ -42,9 +42,10 @@ jobs:
         run: |
           UP=$(git rev-parse upstream/master)
           echo "upstream=$UP" >> $GITHUB_OUTPUT
-          if [ -n "$(git rev-parse -q --verify HEAD~1)" ] && [ "$(git rev-parse HEAD~1)" = "$UP" ]; then
+          # 上游最新提交已是当前分支的祖先 → 说明上次同步后上游没有新提交
+          if git merge-base --is-ancestor "$UP" HEAD; then
             echo "changed=false" >> $GITHUB_OUTPUT
-            echo "上游无新提交，跳过"
+            echo "上游无新提交（$UP 已在当前历史中），跳过"
           else
             echo "changed=true" >> $GITHUB_OUTPUT
             echo "检测到上游变动：$UP"
