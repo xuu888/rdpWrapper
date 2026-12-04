@@ -51,10 +51,14 @@ jobs:
           msbuild-architecture: x64
 
       - name: NuGet 还原
-        run: nuget restore rdpWrapper/rdpWrapper.sln
+        shell: pwsh
+        run: |
+          nuget restore rdpWrapper.sln
+          msbuild rdpWrapper.sln /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform="${{ matrix.platform }}" /p:UseLocalCommon=false /v:minimal
 
       - name: 编译（关闭上游 Obfuscar PostBuildEvent）
-        run: msbuild rdpWrapper/rdpWrapper.sln /t:Rebuild /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:PostBuildEvent= /p:DebugType=None
+        shell: pwsh
+        run: msbuild rdpWrapper.sln /t:Rebuild /p:Configuration=${{ matrix.configuration }} /p:Platform="${{ matrix.platform }}" /p:PostBuildEvent= /p:DebugType=None /p:UseLocalCommon=false /m /v:minimal
 
       - name: 收集产物
         shell: pwsh

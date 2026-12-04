@@ -1,9 +1,6 @@
 name: build
 
 on:
-  push:
-    branches: [ master, main ]
-  pull_request:
   workflow_dispatch:
 
 # 汉化版构建说明：
