@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+  workflow_dispatch:
+
+# 汉化版构建说明：
+#  net472 + WinForms 必须在 Windows 上编译，CI 用 windows-latest + MSBuild。
+#  上游 Release 构建带 Obfuscar 混淆与 PostBuild 清理（见 rdpWrapper/rdpWrapper/rdpWrapper.csproj），
+#  这里默认关闭混淆（/p:PostBuildEvent=），产物仍是可直接运行的合并单文件 exe；
+#  需要混淆时把 Build 步骤里的 /p:PostBuildEvent= 去掉即可。
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [ Release, ReleaseLite ]
+        platform: [ "Any CPU", x64, x86 ]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        shell: pwsh
+        run: |
+          nuget restore rdpWrapper.sln
+          msbuild rdpWrapper.sln /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform="${{ matrix.platform }}" /p:UseLocalCommon=false /v:minimal
+
+      - name: Build
+        shell: pwsh
+        run: |
+          msbuild rdpWrapper.sln /t:Rebuild /p:DebugType=None /p:PostBuildEvent= /p:Configuration=${{ matrix.configuration }} /p:Platform="${{ matrix.platform }}" /p:UseLocalCommon=false /m /v:minimal
+
+      - name: Collect output
+        shell: pwsh
+        run: |
+          $tag = ("${{ matrix.configuration }}-${{ matrix.platform }}" -replace ' ', '').ToLower()
+          New-Item -ItemType Directory -Force out | Out-Null
+          Get-ChildItem -Path rdpWrapper -Recurse -Filter *.exe |
+            Where-Object { $_.FullName -notmatch '\\obj\\' } |
+            ForEach-Object { Copy-Item $_.FullName ("out/" + $_.BaseName + "_" + $tag + $_.Extension) -Force }
+          Get-ChildItem out | Format-Table Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdpWrapper-${{ matrix.configuration }}-${{ matrix.platform }}
+          path: out/*.exe
+          if-no-files-found: error
+          retention-days: 30

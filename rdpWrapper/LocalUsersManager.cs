@@ -21,14 +21,14 @@ namespace rdpWrapper {
 
     public UserPrincipal FindUser(string userName) {
       if (userName.IsNullOrEmpty())
-        throw new ArgumentException("The username cannot be empty.");
+        throw new ArgumentException("用户名不能为空。");
 
       return UserPrincipal.FindByIdentity(context, userName);
     }
 
     public UserPrincipal CreateUser(string userName, string password) {
       if (userName.IsNullOrEmpty())
-        throw new ArgumentException("The username cannot be empty.");
+        throw new ArgumentException("用户名不能为空。");
       if (password.IsNullOrEmpty())
         throw new ArgumentNullException(nameof(password));
 
@@ -40,7 +40,7 @@ namespace rdpWrapper {
       };
       user.SetPassword(password);
       user.Save();
-      logger.Log($"User '{userName}' created.", Logger.StateKind.Info);
+      logger.Log($"已创建用户“{userName}”。", Logger.StateKind.Info);
       return user;
     }
 
@@ -53,10 +53,10 @@ namespace rdpWrapper {
       if (!group.Members.Contains(user)) {
         group.Members.Add(user);
         group.Save();
-        logger.Log($"User '{user.Name}' added to '{group.Name}' group.", Logger.StateKind.Info);
+        logger.Log($"已将用户“{user.Name}”添加到“{group.Name}”组。", Logger.StateKind.Info);
       }
       else {
-        logger.Log($"User '{user.Name}' is already a member of '{group.Name}'.", Logger.StateKind.Info);
+        logger.Log($"用户“{user.Name}”已经是“{group.Name}”的成员。", Logger.StateKind.Info);
       }
     }
 
@@ -69,7 +69,7 @@ namespace rdpWrapper {
     public GroupPrincipal GetRemoteDesktopUserGroup() {
       var remoteDesktopGroupSid = new SecurityIdentifier(RemoteDesktopUsersGroupSid);
       return GroupPrincipal.FindByIdentity(context, IdentityType.Sid, remoteDesktopGroupSid.Value)
-        ?? throw new Exception($"Group 'Remote Desktop Users' not found on this machine.");
+        ?? throw new Exception($"未在本机找到“Remote Desktop Users”组。");
     }
 
     public void Dispose() {

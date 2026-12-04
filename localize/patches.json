@@ -1,0 +1,21 @@
+{
+ "rdpWrapper/MainForm.cs": [
+  {
+   "marker": "private const string AppTitle",
+   "anchor": "    private int oldPort;",
+   "text": "    private const string AppTitle = \"RDP 包装器\";\n    private const string CaptionInstall = \"安装\";\n    private const string CaptionUninstall = \"卸载\";\n"
+  },
+  {
+   "marker": "private static string ThemeCaption",
+   "anchor": "    protected override void OnHandleCreated(EventArgs e) {",
+   "text": "    // 主题菜单项由 SergiyE.Common.UI 依赖生成，这里只做显示名映射\n    private static string ThemeCaption(string title) {\n      switch (title) {\n        case \"Light\": return \"浅色\";\n        case \"Dark\": return \"深色\";\n        case \"Auto\": return \"自动\";\n        case \"System\": return \"跟随系统\";\n        default: return title;\n      }\n    }\n\n"
+  }
+ ],
+ "rdpWrapper/Program.cs": [
+  {
+   "marker": "private const string AppTitle",
+   "anchor": "    private const int CodeException = -1;",
+   "text": "    private const string AppTitle = \"RDP 包装器\";\n"
+  }
+ ]
+}

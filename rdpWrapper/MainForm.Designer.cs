@@ -94,7 +94,7 @@ namespace rdpWrapper {
       this.cbxSingleSessionPerUser.Name = "cbxSingleSessionPerUser";
       this.cbxSingleSessionPerUser.Size = new System.Drawing.Size(134, 17);
       this.cbxSingleSessionPerUser.TabIndex = 1;
-      this.cbxSingleSessionPerUser.Text = "Single session per user";
+      this.cbxSingleSessionPerUser.Text = "每用户单一会话限制";
       // 
       // cbxAllowTSConnections
       // 
@@ -103,7 +103,7 @@ namespace rdpWrapper {
       this.cbxAllowTSConnections.Name = "cbxAllowTSConnections";
       this.cbxAllowTSConnections.Size = new System.Drawing.Size(142, 17);
       this.cbxAllowTSConnections.TabIndex = 0;
-      this.cbxAllowTSConnections.Text = "Enable Remote Desktop";
+      this.cbxAllowTSConnections.Text = "启用远程桌面";
       // 
       // cbDontDisplayLastUser
       // 
@@ -112,7 +112,7 @@ namespace rdpWrapper {
       this.cbDontDisplayLastUser.Name = "cbDontDisplayLastUser";
       this.cbDontDisplayLastUser.Size = new System.Drawing.Size(161, 17);
       this.cbDontDisplayLastUser.TabIndex = 2;
-      this.cbDontDisplayLastUser.Text = "Do not display last username";
+      this.cbDontDisplayLastUser.Text = "不显示上次登录用户名";
       // 
       // rgNLAOptions
       // 
@@ -159,7 +159,7 @@ namespace rdpWrapper {
       this.lRDPPort.Name = "lRDPPort";
       this.lRDPPort.Size = new System.Drawing.Size(55, 13);
       this.lRDPPort.TabIndex = 8;
-      this.lRDPPort.Text = "RDP Port:";
+      this.lRDPPort.Text = "RDP 端口：";
       // 
       // cbxHonorLegacy
       // 
@@ -168,7 +168,7 @@ namespace rdpWrapper {
       this.cbxHonorLegacy.Name = "cbxHonorLegacy";
       this.cbxHonorLegacy.Size = new System.Drawing.Size(169, 17);
       this.cbxHonorLegacy.TabIndex = 3;
-      this.cbxHonorLegacy.Text = "Allow to start custom programs";
+      this.cbxHonorLegacy.Text = "允许启动自定义程序";
       // 
       // btnRestartService
       // 
@@ -177,7 +177,7 @@ namespace rdpWrapper {
       this.btnRestartService.Name = "btnRestartService";
       this.btnRestartService.Size = new System.Drawing.Size(67, 23);
       this.btnRestartService.TabIndex = 3;
-      this.btnRestartService.Text = "Restart";
+      this.btnRestartService.Text = "重启";
       this.btnRestartService.Click += new System.EventHandler(this.btnRestartService_Click);
       // 
       // gbxGeneralSettings
@@ -206,7 +206,7 @@ namespace rdpWrapper {
       this.gbxGeneralSettings.Size = new System.Drawing.Size(372, 178);
       this.gbxGeneralSettings.TabIndex = 2;
       this.gbxGeneralSettings.TabStop = false;
-      this.gbxGeneralSettings.Text = "General settings";
+      this.gbxGeneralSettings.Text = "常规设置";
       // 
       // cbxRestrictUsbRedirection
       // 
@@ -215,7 +215,7 @@ namespace rdpWrapper {
       this.cbxRestrictClientUsbRedirection.Name = "cbxRestrictUsbRedirection";
       this.cbxRestrictClientUsbRedirection.Size = new System.Drawing.Size(167, 17);
       this.cbxRestrictClientUsbRedirection.TabIndex = 17;
-      this.cbxRestrictClientUsbRedirection.Text = "Restrict client USB redirection";
+      this.cbxRestrictClientUsbRedirection.Text = "限制客户端 USB 重定向";
       // 
       // cbxDontDisplayWarning
       // 
@@ -224,7 +224,7 @@ namespace rdpWrapper {
       this.cbxDisableSecurityWarning.Name = "cbxDontDisplayWarning";
       this.cbxDisableSecurityWarning.Size = new System.Drawing.Size(192, 17);
       this.cbxDisableSecurityWarning.TabIndex = 16;
-      this.cbxDisableSecurityWarning.Text = "Disable client security warning";
+      this.cbxDisableSecurityWarning.Text = "禁用客户端安全警告";
       // 
       // lblMaxConnections
       // 
@@ -233,7 +233,7 @@ namespace rdpWrapper {
       this.lblMaxConnections.Name = "lblMaxConnections";
       this.lblMaxConnections.Size = new System.Drawing.Size(91, 13);
       this.lblMaxConnections.TabIndex = 10;
-      this.lblMaxConnections.Text = "Max connections:";
+      this.lblMaxConnections.Text = "最大连接数：";
       // 
       // numMaxConnections
       // 
@@ -254,7 +254,7 @@ namespace rdpWrapper {
       this.cbxAllowAudioCapture.Name = "cbxAllowAudioCapture";
       this.cbxAllowAudioCapture.Size = new System.Drawing.Size(147, 17);
       this.cbxAllowAudioCapture.TabIndex = 5;
-      this.cbxAllowAudioCapture.Text = "Allow client audio capture";
+      this.cbxAllowAudioCapture.Text = "允许客户端音频捕获";
       // 
       // cbxAllowVideoCapture
       // 
@@ -263,7 +263,7 @@ namespace rdpWrapper {
       this.cbxAllowVideoCapture.Name = "cbxAllowVideoCapture";
       this.cbxAllowVideoCapture.Size = new System.Drawing.Size(147, 17);
       this.cbxAllowVideoCapture.TabIndex = 6;
-      this.cbxAllowVideoCapture.Text = "Allow client video capture";
+      this.cbxAllowVideoCapture.Text = "允许客户端视频捕获";
       // 
       // cbxAllowPnp
       // 
@@ -272,7 +272,7 @@ namespace rdpWrapper {
       this.cbxAllowPnp.Name = "cbxAllowPnp";
       this.cbxAllowPnp.Size = new System.Drawing.Size(114, 17);
       this.cbxAllowPnp.TabIndex = 7;
-      this.cbxAllowPnp.Text = "Allow PNP redirect";
+      this.cbxAllowPnp.Text = "允许 PNP 重定向";
       // 
       // cbxAllowPlaybackRedirect
       // 
@@ -281,7 +281,7 @@ namespace rdpWrapper {
       this.cbxAllowPlaybackRedirect.Name = "cbxAllowPlaybackRedirect";
       this.cbxAllowPlaybackRedirect.Size = new System.Drawing.Size(158, 17);
       this.cbxAllowPlaybackRedirect.TabIndex = 4;
-      this.cbxAllowPlaybackRedirect.Text = "Allow host playback redirect";
+      this.cbxAllowPlaybackRedirect.Text = "允许主机音频回放重定向";
       // 
       // lblShadowMode
       // 
@@ -290,7 +290,7 @@ namespace rdpWrapper {
       this.lblShadowMode.Name = "lblShadowMode";
       this.lblShadowMode.Size = new System.Drawing.Size(130, 13);
       this.lblShadowMode.TabIndex = 14;
-      this.lblShadowMode.Text = "Session Shadowing Mode";
+      this.lblShadowMode.Text = "会话影子（远程监视）模式";
       // 
       // lblAuthMode
       // 
@@ -299,7 +299,7 @@ namespace rdpWrapper {
       this.lblAuthMode.Name = "lblAuthMode";
       this.lblAuthMode.Size = new System.Drawing.Size(105, 13);
       this.lblAuthMode.TabIndex = 12;
-      this.lblAuthMode.Text = "Authentication Mode";
+      this.lblAuthMode.Text = "身份验证模式";
       // 
       // gbxStatus
       // 
@@ -321,7 +321,7 @@ namespace rdpWrapper {
       this.gbxStatus.Size = new System.Drawing.Size(372, 85);
       this.gbxStatus.TabIndex = 1;
       this.gbxStatus.TabStop = false;
-      this.gbxStatus.Text = "Diagnostics";
+      this.gbxStatus.Text = "诊断信息";
       // 
       // btnInstall
       // 
@@ -330,7 +330,7 @@ namespace rdpWrapper {
       this.btnInstall.Name = "btnInstall";
       this.btnInstall.Size = new System.Drawing.Size(67, 23);
       this.btnInstall.TabIndex = 7;
-      this.btnInstall.Text = "Install";
+      this.btnInstall.Text = "安装";
       this.btnInstall.Visible = false;
       this.btnInstall.Click += new System.EventHandler(this.btnInstall_Click);
       // 
@@ -341,7 +341,7 @@ namespace rdpWrapper {
       this.btnGenerate.Name = "btnGenerate";
       this.btnGenerate.Size = new System.Drawing.Size(67, 23);
       this.btnGenerate.TabIndex = 11;
-      this.btnGenerate.Text = "Generate";
+      this.btnGenerate.Text = "生成";
       this.btnGenerate.Click += new System.EventHandler(this.btnGenerate_Click);
       // 
       // txtServiceVersion
@@ -366,7 +366,7 @@ namespace rdpWrapper {
       this.lblSupported.Name = "lblSupported";
       this.lblSupported.Size = new System.Drawing.Size(93, 13);
       this.lblSupported.TabIndex = 10;
-      this.lblSupported.Text = "[not supported]";
+      this.lblSupported.Text = "[不支持]";
       // 
       // lblListenerStateValue
       // 
@@ -377,7 +377,7 @@ namespace rdpWrapper {
       this.lblListenerStateValue.Name = "lblListenerStateValue";
       this.lblListenerStateValue.Size = new System.Drawing.Size(60, 13);
       this.lblListenerStateValue.TabIndex = 9;
-      this.lblListenerStateValue.Text = "Unknown";
+      this.lblListenerStateValue.Text = "未知";
       // 
       // lblServiceStateValue
       // 
@@ -388,7 +388,7 @@ namespace rdpWrapper {
       this.lblServiceStateValue.Name = "lblServiceStateValue";
       this.lblServiceStateValue.Size = new System.Drawing.Size(60, 13);
       this.lblServiceStateValue.TabIndex = 1;
-      this.lblServiceStateValue.Text = "Unknown";
+      this.lblServiceStateValue.Text = "未知";
       // 
       // lblWrapperVersion
       // 
@@ -409,7 +409,7 @@ namespace rdpWrapper {
       this.lblWrapperStateValue.Name = "lblWrapperStateValue";
       this.lblWrapperStateValue.Size = new System.Drawing.Size(60, 13);
       this.lblWrapperStateValue.TabIndex = 5;
-      this.lblWrapperStateValue.Text = "Unknown";
+      this.lblWrapperStateValue.Text = "未知";
       // 
       // lblListenerState
       // 
@@ -418,7 +418,7 @@ namespace rdpWrapper {
       this.lblListenerState.Name = "lblListenerState";
       this.lblListenerState.Size = new System.Drawing.Size(47, 13);
       this.lblListenerState.TabIndex = 8;
-      this.lblListenerState.Text = "Listener:";
+      this.lblListenerState.Text = "侦听器：";
       // 
       // lblServiceState
       // 
@@ -427,7 +427,7 @@ namespace rdpWrapper {
       this.lblServiceState.Name = "lblServiceState";
       this.lblServiceState.Size = new System.Drawing.Size(46, 13);
       this.lblServiceState.TabIndex = 0;
-      this.lblServiceState.Text = "Service:";
+      this.lblServiceState.Text = "服务：";
       // 
       // lblWrapperState
       // 
@@ -436,7 +436,7 @@ namespace rdpWrapper {
       this.lblWrapperState.Name = "lblWrapperState";
       this.lblWrapperState.Size = new System.Drawing.Size(51, 13);
       this.lblWrapperState.TabIndex = 4;
-      this.lblWrapperState.Text = "Wrapper:";
+      this.lblWrapperState.Text = "包装器：";
       // 
       // mainMenu
       // 
@@ -469,21 +469,21 @@ namespace rdpWrapper {
             this.exitToolStripMenuItem});
       this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
       this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
-      this.fileToolStripMenuItem.Text = "File";
+      this.fileToolStripMenuItem.Text = "文件";
       // 
       // testToolStripMenuItem
       // 
       this.testToolStripMenuItem.Name = "testToolStripMenuItem";
       this.testToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.T)));
       this.testToolStripMenuItem.Size = new System.Drawing.Size(145, 22);
-      this.testToolStripMenuItem.Text = "Test";
+      this.testToolStripMenuItem.Text = "测试连接";
       this.testToolStripMenuItem.Click += new System.EventHandler(this.btnTest_Click);
       // 
       // editWrapIniMenuItem
       // 
       this.editWrapIniMenuItem.Name = "editWrapIniMenuItem";
       this.editWrapIniMenuItem.Size = new System.Drawing.Size(145, 22);
-      this.editWrapIniMenuItem.Text = "Edit \'wrap.ini\'";
+      this.editWrapIniMenuItem.Text = "编辑 wrap.ini";
       this.editWrapIniMenuItem.Click += new System.EventHandler(this.btnEditWrapIni_Click);
       // 
       // toolStripMenuItem2
@@ -496,35 +496,35 @@ namespace rdpWrapper {
       this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
       this.exitToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.W)));
       this.exitToolStripMenuItem.Size = new System.Drawing.Size(145, 22);
-      this.exitToolStripMenuItem.Text = "Exit";
+      this.exitToolStripMenuItem.Text = "退出";
       this.exitToolStripMenuItem.Click += new System.EventHandler(this.btnClose_Click);
       // 
       // installMenuItem
       // 
       this.installMenuItem.Name = "installMenuItem";
       this.installMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.installMenuItem.Text = "Insrall";
+      this.installMenuItem.Text = "安装";
       this.installMenuItem.Click += new System.EventHandler(this.btnInstall_Click);
       // 
       // uninstallMenuItem
       // 
       this.uninstallMenuItem.Name = "uninstallMenuItem";
       this.uninstallMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.uninstallMenuItem.Text = "Uninstall";
+      this.uninstallMenuItem.Text = "卸载";
       this.uninstallMenuItem.Click += new System.EventHandler(this.btnInstall_Click);
       // 
       // restartServiceMenuItem
       // 
       this.restartServiceMenuItem.Name = "restartServiceMenuItem";
       this.restartServiceMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.restartServiceMenuItem.Text = "Restart service";
+      this.restartServiceMenuItem.Text = "重启服务";
       this.restartServiceMenuItem.Click += new System.EventHandler(this.btnRestartService_Click);
       // 
       // generateMenuItem
       // 
       this.generateMenuItem.Name = "generateMenuItem";
       this.generateMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.generateMenuItem.Text = "Generate \'wrap.ini\'";
+      this.generateMenuItem.Text = "生成 wrap.ini";
       this.generateMenuItem.Click += new System.EventHandler(this.btnGenerate_Click);
       // 
       // toolStripMenuItem3
@@ -536,28 +536,28 @@ namespace rdpWrapper {
       // 
       this.addUserToolStripMenuItem.Name = "addUserToolStripMenuItem";
       this.addUserToolStripMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.addUserToolStripMenuItem.Text = "Create RD user";
+      this.addUserToolStripMenuItem.Text = "创建远程桌面用户";
       this.addUserToolStripMenuItem.Click += new System.EventHandler(this.addUserToolStripMenuItem_Click);
       // 
       // fixMSUserMenuItem
       // 
       this.fixMSUserMenuItem.Name = "fixMSUserMenuItem";
       this.fixMSUserMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.fixMSUserMenuItem.Text = "Fix Microsoft account local cache";
+      this.fixMSUserMenuItem.Text = "修复 Microsoft 账户本地缓存";
       this.fixMSUserMenuItem.Click += new System.EventHandler(this.fixMSUserMenuItem_Click);
       // 
       // manageUsersToolStripMenuItem
       // 
       this.manageUsersToolStripMenuItem.Name = "manageUsersToolStripMenuItem";
       this.manageUsersToolStripMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.manageUsersToolStripMenuItem.Text = "Manage users";
+      this.manageUsersToolStripMenuItem.Text = "管理用户";
       this.manageUsersToolStripMenuItem.Click += new System.EventHandler(this.manageUsersToolStripMenuItem_Click);
       // 
       // manageUsersoldToolStripMenuItem
       // 
       this.manageUsersoldToolStripMenuItem.Name = "manageUsersoldToolStripMenuItem";
       this.manageUsersoldToolStripMenuItem.Size = new System.Drawing.Size(251, 22);
-      this.manageUsersoldToolStripMenuItem.Text = "Manage users (old)";
+      this.manageUsersoldToolStripMenuItem.Text = "管理用户（旧版）";
       this.manageUsersoldToolStripMenuItem.Click += new System.EventHandler(this.manageUsersoldToolStripMenuItem_Click);
       // 
       // preferencesToolStripMenuItem
@@ -573,37 +573,37 @@ namespace rdpWrapper {
             this.showLogToolStripMenuItem});
       this.preferencesToolStripMenuItem.Name = "preferencesToolStripMenuItem";
       this.preferencesToolStripMenuItem.Size = new System.Drawing.Size(80, 20);
-      this.preferencesToolStripMenuItem.Text = "Preferences";
+      this.preferencesToolStripMenuItem.Text = "首选项";
       // 
       // storeSeiingsInFileToolStripMenuItem
       // 
       this.storeSeiingsInFileToolStripMenuItem.Name = "storeSeiingsInFileToolStripMenuItem";
       this.storeSeiingsInFileToolStripMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.storeSeiingsInFileToolStripMenuItem.Text = "Store settings in file";
+      this.storeSeiingsInFileToolStripMenuItem.Text = "将设置保存到文件";
       // 
       // wrapperToInstallMenuItem
       // 
       this.wrapperToInstallMenuItem.Name = "wrapperToInstallMenuItem";
       this.wrapperToInstallMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.wrapperToInstallMenuItem.Text = "Preferred wrapper";
+      this.wrapperToInstallMenuItem.Text = "首选包装器";
       // 
       // showAntivirusWarnMenuItem
       // 
       this.showAntivirusWarnMenuItem.Name = "showAntivirusWarnMenuItem";
       this.showAntivirusWarnMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.showAntivirusWarnMenuItem.Text = "Show antivirus warning";
+      this.showAntivirusWarnMenuItem.Text = "显示杀毒软件警告";
       // 
       // addDefenderExclusionMenuItem
       // 
       this.addDefenderExclusionMenuItem.Name = "addDefenderExclusionMenuItem";
       this.addDefenderExclusionMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.addDefenderExclusionMenuItem.Text = "Add Defender exclusion";
+      this.addDefenderExclusionMenuItem.Text = "添加 Defender 排除项";
       // 
       // addFirewallRuleMenuItem
       // 
       this.addFirewallRuleMenuItem.Name = "addFirewallRuleMenuItem";
       this.addFirewallRuleMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.addFirewallRuleMenuItem.Text = "Set firewall rule on port changed";
+      this.addFirewallRuleMenuItem.Text = "端口变更时设置防火墙规则";
       // 
       // toolStripMenuItem4
       // 
@@ -614,7 +614,7 @@ namespace rdpWrapper {
       // 
       this.themeMenuItem.Name = "themeMenuItem";
       this.themeMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.themeMenuItem.Text = "Themes";
+      this.themeMenuItem.Text = "主题";
       // 
       // showLogToolStripMenuItem
       // 
@@ -623,7 +623,7 @@ namespace rdpWrapper {
       this.showLogToolStripMenuItem.Name = "showLogToolStripMenuItem";
       this.showLogToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F12;
       this.showLogToolStripMenuItem.Size = new System.Drawing.Size(245, 22);
-      this.showLogToolStripMenuItem.Text = "Show log";
+      this.showLogToolStripMenuItem.Text = "显示日志";
       // 
       // helpToolStripMenuItem
       // 
@@ -633,14 +633,14 @@ namespace rdpWrapper {
             this.aboutToolStripMenuItem});
       this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
       this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
-      this.helpToolStripMenuItem.Text = "Help";
+      this.helpToolStripMenuItem.Text = "帮助";
       // 
       // siteToolStripMenuItem
       // 
       this.siteToolStripMenuItem.Name = "siteToolStripMenuItem";
       this.siteToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F1)));
       this.siteToolStripMenuItem.Size = new System.Drawing.Size(229, 22);
-      this.siteToolStripMenuItem.Text = "Site";
+      this.siteToolStripMenuItem.Text = "项目主页";
       this.siteToolStripMenuItem.Click += new System.EventHandler(this.siteToolStripMenuItem_Click);
       // 
       // checkFoNewVersionToolStripMenuItem
@@ -648,7 +648,7 @@ namespace rdpWrapper {
       this.checkFoNewVersionToolStripMenuItem.Name = "checkFoNewVersionToolStripMenuItem";
       this.checkFoNewVersionToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U)));
       this.checkFoNewVersionToolStripMenuItem.Size = new System.Drawing.Size(229, 22);
-      this.checkFoNewVersionToolStripMenuItem.Text = "Check fo new version";
+      this.checkFoNewVersionToolStripMenuItem.Text = "检查新版本";
       this.checkFoNewVersionToolStripMenuItem.Click += new System.EventHandler(this.checkFoNewVersionToolStripMenuItem_Click);
       // 
       // aboutToolStripMenuItem
@@ -656,7 +656,7 @@ namespace rdpWrapper {
       this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
       this.aboutToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F1;
       this.aboutToolStripMenuItem.Size = new System.Drawing.Size(229, 22);
-      this.aboutToolStripMenuItem.Text = "About";
+      this.aboutToolStripMenuItem.Text = "关于";
       this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
       // 
       // toolStripMenuItem1
@@ -689,7 +689,7 @@ namespace rdpWrapper {
       this.MinimumSize = new System.Drawing.Size(388, 259);
       this.Name = "MainForm";
       this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-      this.Text = "RDP Wrapper";
+      this.Text = "RDP 包装器";
       ((System.ComponentModel.ISupportInitialize)(this.numRDPPort)).EndInit();
       this.gbxGeneralSettings.ResumeLayout(false);
       this.gbxGeneralSettings.PerformLayout();

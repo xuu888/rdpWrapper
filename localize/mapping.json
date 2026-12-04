@@ -1,0 +1,684 @@
+{
+ "rdpWrapper/InputForm.Designer.cs": [
+  {
+   "old": "      this.lblText.Text = \"Enter value:\";",
+   "new": "      this.lblText.Text = \"请输入数值：\";"
+  },
+  {
+   "old": "      this.btnOk.Text = \"OK\";",
+   "new": "      this.btnOk.Text = \"确定\";"
+  },
+  {
+   "old": "      this.btnCancel.Text = \"Cancel\";",
+   "new": "      this.btnCancel.Text = \"取消\";"
+  }
+ ],
+ "rdpWrapper/LocalUsersManager.cs": [
+  {
+   "old": "        throw new ArgumentException(\"The username cannot be empty.\");",
+   "new": "        throw new ArgumentException(\"用户名不能为空。\");"
+  },
+  {
+   "old": "        throw new ArgumentException(\"The username cannot be empty.\");",
+   "new": "        throw new ArgumentException(\"用户名不能为空。\");"
+  },
+  {
+   "old": "      logger.Log($\"User '{userName}' created.\", Logger.StateKind.Info);",
+   "new": "      logger.Log($\"已创建用户“{userName}”。\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "        logger.Log($\"User '{user.Name}' added to '{group.Name}' group.\", Logger.StateKind.Info);",
+   "new": "        logger.Log($\"已将用户“{user.Name}”添加到“{group.Name}”组。\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "        logger.Log($\"User '{user.Name}' is already a member of '{group.Name}'.\", Logger.StateKind.Info);",
+   "new": "        logger.Log($\"用户“{user.Name}”已经是“{group.Name}”的成员。\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "        ?? throw new Exception($\"Group 'Remote Desktop Users' not found on this machine.\");",
+   "new": "        ?? throw new Exception($\"未在本机找到“Remote Desktop Users”组。\");"
+  }
+ ],
+ "rdpWrapper/MainForm.Designer.cs": [
+  {
+   "old": "      this.cbxSingleSessionPerUser.Text = \"Single session per user\";",
+   "new": "      this.cbxSingleSessionPerUser.Text = \"每用户单一会话限制\";"
+  },
+  {
+   "old": "      this.cbxAllowTSConnections.Text = \"Enable Remote Desktop\";",
+   "new": "      this.cbxAllowTSConnections.Text = \"启用远程桌面\";"
+  },
+  {
+   "old": "      this.cbDontDisplayLastUser.Text = \"Do not display last username\";",
+   "new": "      this.cbDontDisplayLastUser.Text = \"不显示上次登录用户名\";"
+  },
+  {
+   "old": "      this.lRDPPort.Text = \"RDP Port:\";",
+   "new": "      this.lRDPPort.Text = \"RDP 端口：\";"
+  },
+  {
+   "old": "      this.cbxHonorLegacy.Text = \"Allow to start custom programs\";",
+   "new": "      this.cbxHonorLegacy.Text = \"允许启动自定义程序\";"
+  },
+  {
+   "old": "      this.btnRestartService.Text = \"Restart\";",
+   "new": "      this.btnRestartService.Text = \"重启\";"
+  },
+  {
+   "old": "      this.gbxGeneralSettings.Text = \"General settings\";",
+   "new": "      this.gbxGeneralSettings.Text = \"常规设置\";"
+  },
+  {
+   "old": "      this.cbxRestrictClientUsbRedirection.Text = \"Restrict client USB redirection\";",
+   "new": "      this.cbxRestrictClientUsbRedirection.Text = \"限制客户端 USB 重定向\";"
+  },
+  {
+   "old": "      this.cbxDisableSecurityWarning.Text = \"Disable client security warning\";",
+   "new": "      this.cbxDisableSecurityWarning.Text = \"禁用客户端安全警告\";"
+  },
+  {
+   "old": "      this.lblMaxConnections.Text = \"Max connections:\";",
+   "new": "      this.lblMaxConnections.Text = \"最大连接数：\";"
+  },
+  {
+   "old": "      this.cbxAllowAudioCapture.Text = \"Allow client audio capture\";",
+   "new": "      this.cbxAllowAudioCapture.Text = \"允许客户端音频捕获\";"
+  },
+  {
+   "old": "      this.cbxAllowVideoCapture.Text = \"Allow client video capture\";",
+   "new": "      this.cbxAllowVideoCapture.Text = \"允许客户端视频捕获\";"
+  },
+  {
+   "old": "      this.cbxAllowPnp.Text = \"Allow PNP redirect\";",
+   "new": "      this.cbxAllowPnp.Text = \"允许 PNP 重定向\";"
+  },
+  {
+   "old": "      this.cbxAllowPlaybackRedirect.Text = \"Allow host playback redirect\";",
+   "new": "      this.cbxAllowPlaybackRedirect.Text = \"允许主机音频回放重定向\";"
+  },
+  {
+   "old": "      this.lblShadowMode.Text = \"Session Shadowing Mode\";",
+   "new": "      this.lblShadowMode.Text = \"会话影子（远程监视）模式\";"
+  },
+  {
+   "old": "      this.lblAuthMode.Text = \"Authentication Mode\";",
+   "new": "      this.lblAuthMode.Text = \"身份验证模式\";"
+  },
+  {
+   "old": "      this.gbxStatus.Text = \"Diagnostics\";",
+   "new": "      this.gbxStatus.Text = \"诊断信息\";"
+  },
+  {
+   "old": "      this.btnInstall.Text = \"Install\";",
+   "new": "      this.btnInstall.Text = \"安装\";"
+  },
+  {
+   "old": "      this.btnGenerate.Text = \"Generate\";",
+   "new": "      this.btnGenerate.Text = \"生成\";"
+  },
+  {
+   "old": "      this.lblSupported.Text = \"[not supported]\";",
+   "new": "      this.lblSupported.Text = \"[不支持]\";"
+  },
+  {
+   "old": "      this.lblListenerStateValue.Text = \"Unknown\";",
+   "new": "      this.lblListenerStateValue.Text = \"未知\";"
+  },
+  {
+   "old": "      this.lblServiceStateValue.Text = \"Unknown\";",
+   "new": "      this.lblServiceStateValue.Text = \"未知\";"
+  },
+  {
+   "old": "      this.lblWrapperStateValue.Text = \"Unknown\";",
+   "new": "      this.lblWrapperStateValue.Text = \"未知\";"
+  },
+  {
+   "old": "      this.lblListenerState.Text = \"Listener:\";",
+   "new": "      this.lblListenerState.Text = \"侦听器：\";"
+  },
+  {
+   "old": "      this.lblServiceState.Text = \"Service:\";",
+   "new": "      this.lblServiceState.Text = \"服务：\";"
+  },
+  {
+   "old": "      this.lblWrapperState.Text = \"Wrapper:\";",
+   "new": "      this.lblWrapperState.Text = \"包装器：\";"
+  },
+  {
+   "old": "      this.fileToolStripMenuItem.Text = \"File\";",
+   "new": "      this.fileToolStripMenuItem.Text = \"文件\";"
+  },
+  {
+   "old": "      this.testToolStripMenuItem.Text = \"Test\";",
+   "new": "      this.testToolStripMenuItem.Text = \"测试连接\";"
+  },
+  {
+   "old": "      this.editWrapIniMenuItem.Text = \"Edit \\'wrap.ini\\'\";",
+   "new": "      this.editWrapIniMenuItem.Text = \"编辑 wrap.ini\";"
+  },
+  {
+   "old": "      this.exitToolStripMenuItem.Text = \"Exit\";",
+   "new": "      this.exitToolStripMenuItem.Text = \"退出\";"
+  },
+  {
+   "old": "      this.installMenuItem.Text = \"Insrall\";",
+   "new": "      this.installMenuItem.Text = \"安装\";"
+  },
+  {
+   "old": "      this.uninstallMenuItem.Text = \"Uninstall\";",
+   "new": "      this.uninstallMenuItem.Text = \"卸载\";"
+  },
+  {
+   "old": "      this.restartServiceMenuItem.Text = \"Restart service\";",
+   "new": "      this.restartServiceMenuItem.Text = \"重启服务\";"
+  },
+  {
+   "old": "      this.generateMenuItem.Text = \"Generate \\'wrap.ini\\'\";",
+   "new": "      this.generateMenuItem.Text = \"生成 wrap.ini\";"
+  },
+  {
+   "old": "      this.addUserToolStripMenuItem.Text = \"Create RD user\";",
+   "new": "      this.addUserToolStripMenuItem.Text = \"创建远程桌面用户\";"
+  },
+  {
+   "old": "      this.fixMSUserMenuItem.Text = \"Fix Microsoft account local cache\";",
+   "new": "      this.fixMSUserMenuItem.Text = \"修复 Microsoft 账户本地缓存\";"
+  },
+  {
+   "old": "      this.manageUsersToolStripMenuItem.Text = \"Manage users\";",
+   "new": "      this.manageUsersToolStripMenuItem.Text = \"管理用户\";"
+  },
+  {
+   "old": "      this.manageUsersoldToolStripMenuItem.Text = \"Manage users (old)\";",
+   "new": "      this.manageUsersoldToolStripMenuItem.Text = \"管理用户（旧版）\";"
+  },
+  {
+   "old": "      this.preferencesToolStripMenuItem.Text = \"Preferences\";",
+   "new": "      this.preferencesToolStripMenuItem.Text = \"首选项\";"
+  },
+  {
+   "old": "      this.storeSeiingsInFileToolStripMenuItem.Text = \"Store settings in file\";",
+   "new": "      this.storeSeiingsInFileToolStripMenuItem.Text = \"将设置保存到文件\";"
+  },
+  {
+   "old": "      this.wrapperToInstallMenuItem.Text = \"Preferred wrapper\";",
+   "new": "      this.wrapperToInstallMenuItem.Text = \"首选包装器\";"
+  },
+  {
+   "old": "      this.showAntivirusWarnMenuItem.Text = \"Show antivirus warning\";",
+   "new": "      this.showAntivirusWarnMenuItem.Text = \"显示杀毒软件警告\";"
+  },
+  {
+   "old": "      this.addDefenderExclusionMenuItem.Text = \"Add Defender exclusion\";",
+   "new": "      this.addDefenderExclusionMenuItem.Text = \"添加 Defender 排除项\";"
+  },
+  {
+   "old": "      this.addFirewallRuleMenuItem.Text = \"Set firewall rule on port changed\";",
+   "new": "      this.addFirewallRuleMenuItem.Text = \"端口变更时设置防火墙规则\";"
+  },
+  {
+   "old": "      this.themeMenuItem.Text = \"Themes\";",
+   "new": "      this.themeMenuItem.Text = \"主题\";"
+  },
+  {
+   "old": "      this.showLogToolStripMenuItem.Text = \"Show log\";",
+   "new": "      this.showLogToolStripMenuItem.Text = \"显示日志\";"
+  },
+  {
+   "old": "      this.helpToolStripMenuItem.Text = \"Help\";",
+   "new": "      this.helpToolStripMenuItem.Text = \"帮助\";"
+  },
+  {
+   "old": "      this.siteToolStripMenuItem.Text = \"Site\";",
+   "new": "      this.siteToolStripMenuItem.Text = \"项目主页\";"
+  },
+  {
+   "old": "      this.checkFoNewVersionToolStripMenuItem.Text = \"Check fo new version\";",
+   "new": "      this.checkFoNewVersionToolStripMenuItem.Text = \"检查新版本\";"
+  },
+  {
+   "old": "      this.aboutToolStripMenuItem.Text = \"About\";",
+   "new": "      this.aboutToolStripMenuItem.Text = \"关于\";"
+  },
+  {
+   "old": "      this.Text = \"RDP Wrapper\";",
+   "new": "      this.Text = \"RDP 包装器\";"
+  }
+ ],
+ "rdpWrapper/MainForm.cs": [
+  {
+   "old": "      Text = $\"{Updater.ApplicationTitle} {arch}\";",
+   "new": "      Text = $\"{AppTitle} {arch}\";"
+  },
+  {
+   "old": "      logger.Log($\"Application started: {Updater.ApplicationTitle} v{Updater.CurrentVersion} {arch}\", Logger.StateKind.Info, false);",
+   "new": "      logger.Log($\"程序已启动：{AppTitle} v{Updater.CurrentVersion} {arch}\", Logger.StateKind.Info, false);"
+  },
+  {
+   "old": "        \"GUI Authentication Only\",",
+   "new": "        \"仅图形界面身份验证\","
+  },
+  {
+   "old": "        \"Default RDP Authentication\",",
+   "new": "        \"默认 RDP 身份验证\","
+  },
+  {
+   "old": "        \"Network Level Authentication\"",
+   "new": "        \"网络级身份验证（NLA）\""
+  },
+  {
+   "old": "        \"Disable Shadowing\",",
+   "new": "        \"禁用会话影子\","
+  },
+  {
+   "old": "        \"Full access with user's permission\",",
+   "new": "        \"经用户允许的完全控制\","
+  },
+  {
+   "old": "        \"Full access without permission\",",
+   "new": "        \"未经允许的完全控制\","
+  },
+  {
+   "old": "        \"View only with user's permission\",",
+   "new": "        \"经用户允许的仅查看\","
+  },
+  {
+   "old": "        \"View only without permission\"",
+   "new": "        \"未经允许的仅查看\""
+  },
+  {
+   "old": "                  logger.Log($\"Firewall rule added for port {newPort}\", Logger.StateKind.Info);",
+   "new": "                  logger.Log($\"已为端口 {newPort} 添加防火墙规则\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "                  logger.Log($\"Firewall rule updated to use port {newPort}\", Logger.StateKind.Info);",
+   "new": "                  logger.Log($\"防火墙规则已更新为使用端口 {newPort}\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "                logger.Log($\"Error configuring firewall: \" + ex.Message, Logger.StateKind.Error);",
+   "new": "                logger.Log($\"配置防火墙出错：\" + ex.Message, Logger.StateKind.Error);"
+  },
+  {
+   "old": "            Invoke(new Action(() => MessageBox.Show(message, Updater.ApplicationName, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information)));",
+   "new": "            Invoke(new Action(() => MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information)));"
+  },
+  {
+   "old": "            MessageBox.Show(message, Updater.ApplicationName, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information);",
+   "new": "            MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information);"
+  },
+  {
+   "old": "          ? (bool)Invoke(new Func<bool>(() => MessageBox.Show(this, message, Updater.ApplicationName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK))",
+   "new": "          ? (bool)Invoke(new Func<bool>(() => MessageBox.Show(this, message, AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK))"
+  },
+  {
+   "old": "          : MessageBox.Show(this, message, Updater.ApplicationName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK,",
+   "new": "          : MessageBox.Show(this, message, AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK,"
+  },
+  {
+   "old": "        logger.Log(\"Retrieving system configuration...\");",
+   "new": "        logger.Log(\"正在读取系统配置...\");"
+  },
+  {
+   "old": "        logger.Log(\" Done\", Logger.StateKind.Info, false);",
+   "new": "        logger.Log(\" 完成\", Logger.StateKind.Info, false);"
+  },
+  {
+   "old": "        var message = \"Error loading settings: \" + ex.Message;",
+   "new": "        var message = \"加载设置出错：\" + ex.Message;"
+  },
+  {
+   "old": "        //MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);",
+   "new": "        //MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);"
+  },
+  {
+   "old": "        var item = new ToolStripRadioButtonMenuItem(title, null, onClick);",
+   "new": "        var item = new ToolStripRadioButtonMenuItem(ThemeCaption(title), null, onClick);"
+  },
+  {
+   "old": "        var message = \"Error restarting service: \" + ex.Message;",
+   "new": "        var message = \"重启服务出错：\" + ex.Message;"
+  },
+  {
+   "old": "        MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);",
+   "new": "        MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);"
+  },
+  {
+   "old": "          lblWrapperStateValue.Text = \"Unknown\";",
+   "new": "          lblWrapperStateValue.Text = \"未知\";"
+  },
+  {
+   "old": "          lblWrapperStateValue.Text = \"Not installed\";",
+   "new": "          lblWrapperStateValue.Text = \"未安装\";"
+  },
+  {
+   "old": "          btnInstall.Text = \"Install\";",
+   "new": "          btnInstall.Text = CaptionInstall;"
+  },
+  {
+   "old": "          btnInstall.Text = \"Uninstall\";",
+   "new": "          btnInstall.Text = CaptionUninstall;"
+  },
+  {
+   "old": "          lblWrapperStateValue.Text = \"3rd-party\";",
+   "new": "          lblWrapperStateValue.Text = \"第三方\";"
+  },
+  {
+   "old": "          btnInstall.Text = \"Uninstall\";",
+   "new": "          btnInstall.Text = CaptionUninstall;"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Stopped\";",
+   "new": "          lblServiceStateValue.Text = \"已停止\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Starting..\";",
+   "new": "          lblServiceStateValue.Text = \"正在启动...\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Stopping...\";",
+   "new": "          lblServiceStateValue.Text = \"正在停止...\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Running\";",
+   "new": "          lblServiceStateValue.Text = \"运行中\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Resuming...\";",
+   "new": "          lblServiceStateValue.Text = \"正在恢复...\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Suspending...\";",
+   "new": "          lblServiceStateValue.Text = \"正在挂起...\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Suspended\";",
+   "new": "          lblServiceStateValue.Text = \"已挂起\";"
+  },
+  {
+   "old": "          lblServiceStateValue.Text = \"Unknown\";",
+   "new": "          lblServiceStateValue.Text = \"未知\";"
+  },
+  {
+   "old": "        lblListenerStateValue.Text = \"Listening\";",
+   "new": "        lblListenerStateValue.Text = \"正在侦听\";"
+  },
+  {
+   "old": "        lblListenerStateValue.Text = \"Not listening\";",
+   "new": "        lblListenerStateValue.Text = \"未侦听\";"
+  },
+  {
+   "old": "        lblWrapperVersion.Text = \"N/A\";",
+   "new": "        lblWrapperVersion.Text = \"不可用\";"
+  },
+  {
+   "old": "        txtServiceVersion.Text = \"N/A\";",
+   "new": "        txtServiceVersion.Text = \"不可用\";"
+  },
+  {
+   "old": "            lblSupported.Text = \"[supported partially]\";",
+   "new": "            lblSupported.Text = \"[部分支持]\";"
+  },
+  {
+   "old": "              lblSupported.Text = \"[fully supported]\";",
+   "new": "              lblSupported.Text = \"[完全支持]\";"
+  },
+  {
+   "old": "          lblSupported.Text = \"[not supported]\";",
+   "new": "          lblSupported.Text = \"[不支持]\";"
+  },
+  {
+   "old": "          lblSupported.Text = \"[supported]\";",
+   "new": "          lblSupported.Text = \"[支持]\";"
+  },
+  {
+   "old": "        if (InputForm.GetValue(Updater.ApplicationName, \"Please enter the 'User name':\", out var userName) == DialogResult.OK) {",
+   "new": "        if (InputForm.GetValue(AppTitle, \"请输入“用户名”：\", out var userName) == DialogResult.OK) {"
+  },
+  {
+   "old": "              MessageBox.Show($\"User '{userName}' is already a member of 'Remote Desktop Users' group.\", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);",
+   "new": "              MessageBox.Show($\"用户“{userName}”已经是“Remote Desktop Users”组的成员。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);"
+  },
+  {
+   "old": "                if (InputForm.GetValue(Updater.ApplicationName, \"Please enter the 'Password':\", out var password, true) != DialogResult.OK)",
+   "new": "                if (InputForm.GetValue(AppTitle, \"请输入“密码”：\", out var password, true) != DialogResult.OK)"
+  },
+  {
+   "old": "              MessageBox.Show($\"User '{user.Name}' is a member of 'Remote Desktop Users' group.\", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);",
+   "new": "              MessageBox.Show($\"用户“{user.Name}”是“Remote Desktop Users”组的成员。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);"
+  },
+  {
+   "old": "        MessageBox.Show(ex.Message, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "        MessageBox.Show(ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "        if (InputForm.GetValue(Updater.ApplicationName, \"Enter MS account 'User name':\", out var userName) == DialogResult.OK) {",
+   "new": "        if (InputForm.GetValue(AppTitle, \"输入 Microsoft 账户的“用户名”：\", out var userName) == DialogResult.OK) {"
+  },
+  {
+   "old": "              MessageBox.Show(\"The password was not entered in time.\", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "              MessageBox.Show(\"未在规定时间内输入密码。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "              MessageBox.Show(\"Action completed successfully!\", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);",
+   "new": "              MessageBox.Show(\"操作已成功完成！\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);"
+  },
+  {
+   "old": "          MessageBox.Show(\"Oops, something went wrong. Please try again later.\", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "          MessageBox.Show(\"操作未能完成，请稍后重试。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "        MessageBox.Show(ex.Message, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "        MessageBox.Show(ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "      if (MessageBox.Show(\"Test as public connection? (Passwords and bitmaps aren't cached)\", Updater.ApplicationTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK) {",
+   "new": "      if (MessageBox.Show(\"是否以公共连接方式测试？（密码和位图不会被缓存）\", AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK) {"
+  },
+  {
+   "old": "        MessageBox.Show(\"No need for Ini file with TermWrap.\", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);",
+   "new": "        MessageBox.Show(\"使用 TermWrap 时无需 Ini 文件。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);"
+  },
+  {
+   "old": "          MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error)",
+   "new": "          MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error)"
+  },
+  {
+   "old": "        MessageBox.Show(\"No Ini file available with TermWrap.\", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);",
+   "new": "        MessageBox.Show(\"使用 TermWrap 时没有可用的 Ini 文件。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);"
+  },
+  {
+   "old": "          MessageBox.Show($\"File '{wrapperIniLastPath}' not found.\", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "          MessageBox.Show($\"未找到文件“{wrapperIniLastPath}”。\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "        if (operation == \"Install\") {",
+   "new": "        if (operation == CaptionInstall) {"
+  },
+  {
+   "old": "            MessageBox.Show($\"Wrapper was installed in folder: '{wrapper.WrapperFolderPath}'\\nYour antivirus software might block or interfere with wrapper folder.\\nPlease verify that it is included in the exclusion list!\", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);",
+   "new": "            MessageBox.Show($\"包装器已安装到文件夹：“{wrapper.WrapperFolderPath}”\\n杀毒软件可能拦截或干扰该文件夹。\\n请确认该文件夹已加入排除列表！\", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);"
+  },
+  {
+   "old": "        var message = $\"Failed to {operation}: {ex.Message}\";",
+   "new": "        var message = $\"操作“{operation}”失败：{ex.Message}\";"
+  },
+  {
+   "old": "        MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);",
+   "new": "        MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);"
+  }
+ ],
+ "rdpWrapper/Program.cs": [
+  {
+   "old": "            if (MessageBox.Show(errorMessage, Updater.ApplicationName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) {",
+   "new": "            if (MessageBox.Show(errorMessage, AppTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) {"
+  },
+  {
+   "old": "            MessageBox.Show(errorMessage, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);",
+   "new": "            MessageBox.Show(errorMessage, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);"
+  },
+  {
+   "old": "        MessageBox.Show($\"{Updater.ApplicationName} is already running.\", Updater.ApplicationName,",
+   "new": "        MessageBox.Show($\"本程序已在运行。\", AppTitle,"
+  },
+  {
+   "old": "            logger.Log(\"Usage:\\n -x \\t start UI and no wait for exit;\\n -generate \\t generate Ini;\\n -install \\t install wrapper;\\n -uninstall \\t uninstall wrapper\", Logger.StateKind.Info);",
+   "new": "            logger.Log(\"用法：\\n -x \\t 启动界面且不等待退出；\\n -generate \\t 生成 Ini 文件；\\n -install \\t 安装包装器；\\n -uninstall \\t 卸载包装器\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "            logger.Log(\"Started UI in a new process\", Logger.StateKind.Info);",
+   "new": "            logger.Log(\"已在新的进程中启动界面\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "            logger.Log(\"No need for Ini file with TermWrap.\");",
+   "new": "            logger.Log(\"使用 TermWrap 时无需 Ini 文件。\");"
+  },
+  {
+   "old": "        logger.Log(\"Error: \" + ex.Message, Logger.StateKind.Error);",
+   "new": "        logger.Log(\"错误：\" + ex.Message, Logger.StateKind.Error);"
+  }
+ ],
+ "rdpWrapper/Properties/AssemblyInfo.cs": [
+  {
+   "old": "[assembly: AssemblyTitle(\"RDP Wrapper\")]",
+   "new": "[assembly: AssemblyTitle(\"RDP 包装器\")]"
+  },
+  {
+   "old": "[assembly: AssemblyDescription(\"RDP Wrapper setup and configuration utility\")]",
+   "new": "[assembly: AssemblyDescription(\"RDP 包装器安装与配置工具\")]"
+  }
+ ],
+ "rdpWrapper/Wrapper.cs": [
+  {
+   "old": "          throw new InvalidOperationException($\"Failed to start {RdpServiceName} again, see the log.\");",
+   "new": "          throw new InvalidOperationException($\"无法重新启动服务 {RdpServiceName}，详见日志。\");"
+  },
+  {
+   "old": "          logger.Log($\"Failed to start {RdpServiceName} (attempt {attempt} of {StartAttempts}): {ex.Message}\", Logger.StateKind.Error);",
+   "new": "          logger.Log($\"启动服务 {RdpServiceName} 失败（第 {attempt}/{StartAttempts} 次）：{ex.Message}\", Logger.StateKind.Error);"
+  },
+  {
+   "old": "        logger.Log(\"Generating config...\");",
+   "new": "        logger.Log(\"正在生成配置...\");"
+  },
+  {
+   "old": "          logger.Log(\" Done\", Logger.StateKind.Info, false);",
+   "new": "          logger.Log(\" 完成\", Logger.StateKind.Info, false);"
+  },
+  {
+   "old": "          logger.Log(\" Error\", Logger.StateKind.Error, false);",
+   "new": "          logger.Log(\" 失败\", Logger.StateKind.Error, false);"
+  },
+  {
+   "old": "          onError?.Invoke($\"Failed to generate config: offset finder exited with code {p.ExitCode}.\");",
+   "new": "          onError?.Invoke($\"生成配置失败：偏移查找器退出码为 {p.ExitCode}。\");"
+  },
+  {
+   "old": "        var message = \"Failed to generate config: \" + ex.Message;",
+   "new": "        var message = \"生成配置失败：\" + ex.Message;"
+  },
+  {
+   "old": "        var message = \"Failed to update config: \" + ex.Message;",
+   "new": "        var message = \"更新配置失败：\" + ex.Message;"
+  },
+  {
+   "old": "      logger.Log(\"Folder created: \" + WrapperFolderPath);",
+   "new": "      logger.Log(\"已创建文件夹：\" + WrapperFolderPath);"
+  },
+  {
+   "old": "            logger.Log(\"Extracted TermWrap.dll -> \" + wrapPath);",
+   "new": "            logger.Log(\"已解压 TermWrap.dll -> \" + wrapPath);"
+  },
+  {
+   "old": "            logger.Log(\"Extracted zydis.dll -> \" + zydis);",
+   "new": "            logger.Log(\"已解压 zydis.dll -> \" + zydis);"
+  },
+  {
+   "old": "              logger.Log(\"Extracted umWrap.dll -> \" + umWrap);",
+   "new": "              logger.Log(\"已解压 umWrap.dll -> \" + umWrap);"
+  },
+  {
+   "old": "              logger.Log(\"Extracted endpWrap.dll -> \" + endpWrap);",
+   "new": "              logger.Log(\"已解压 endpWrap.dll -> \" + endpWrap);"
+  },
+  {
+   "old": "            logger.Log(\"Extracted rdpWrap.dll -> \" + wrapPath);",
+   "new": "            logger.Log(\"已解压 rdpWrap.dll -> \" + wrapPath);"
+  },
+  {
+   "old": "            throw new NotSupportedException($\"Wrapper of type '{wrapToInstall}' is not supported.\");",
+   "new": "            throw new NotSupportedException($\"不支持类型为“{wrapToInstall}”的包装器。\");"
+  },
+  {
+   "old": "        logger.Log(\"Configuring service library...\");",
+   "new": "        logger.Log(\"正在配置服务库...\");"
+  },
+  {
+   "old": "              throw new InvalidOperationException($\"Registry key 'HKLM\\\\{RegTermServiceKey}\\\\Parameters' not found.\");",
+   "new": "              throw new InvalidOperationException($\"未找到注册表项“HKLM\\\\{RegTermServiceKey}\\\\Parameters”。\");"
+  },
+  {
+   "old": "        logger.Log(\" Done\", Logger.StateKind.Info, false);",
+   "new": "        logger.Log(\" 完成\", Logger.StateKind.Info, false);"
+  },
+  {
+   "old": "      logger.Log(\"Resetting service library...\");",
+   "new": "      logger.Log(\"正在重置服务库...\");"
+  },
+  {
+   "old": "            throw new InvalidOperationException($\"Registry key 'HKLM\\\\{RegTermServiceKey}\\\\Parameters' not found.\");",
+   "new": "            throw new InvalidOperationException($\"未找到注册表项“HKLM\\\\{RegTermServiceKey}\\\\Parameters”。\");"
+  },
+  {
+   "old": "      logger.Log(\" Done\", Logger.StateKind.Info, false);",
+   "new": "      logger.Log(\" 完成\", Logger.StateKind.Info, false);"
+  },
+  {
+   "old": "              logger.Log(\"Removed folder: \" + WrapperFolderPath);",
+   "new": "              logger.Log(\"已移除文件夹：\" + WrapperFolderPath);"
+  },
+  {
+   "old": "              logger.Log(\"Folder will be removed after reboot: \" + WrapperFolderPath);",
+   "new": "              logger.Log(\"文件夹将在重启后移除：\" + WrapperFolderPath);"
+  },
+  {
+   "old": "      logger.Log($\"File is in use, moved to '{aside}' and will be removed after reboot\");",
+   "new": "      logger.Log($\"文件正在使用中，已移动为“{aside}”，将在重启后删除\");"
+  },
+  {
+   "old": "        logger.Log($\"Failed to schedule removal of '{path}' (code {Marshal.GetLastWin32Error()}).\", Logger.StateKind.Error);",
+   "new": "        logger.Log($\"无法安排删除“{path}”（错误码 {Marshal.GetLastWin32Error()}）。\", Logger.StateKind.Error);"
+  },
+  {
+   "old": "        logger.Log(\"Defender is \" + (isActive ? \"active\" : \"not active\"));",
+   "new": "        logger.Log(\"Defender 状态：\" + (isActive ? \"已启用\" : \"未启用\"));"
+  },
+  {
+   "old": "        logger.Log(\"Error checking is defender active: \" + ex.Message, Logger.StateKind.Error);",
+   "new": "        logger.Log(\"检查 Defender 状态出错：\" + ex.Message, Logger.StateKind.Error);"
+  },
+  {
+   "old": "        logger.Log(\"Error checking is folder excluded: \" + ex.Message, Logger.StateKind.Error);",
+   "new": "        logger.Log(\"检查文件夹排除状态出错：\" + ex.Message, Logger.StateKind.Error);"
+  },
+  {
+   "old": "          logger.Log(\"Defender folder exclusion configured\", Logger.StateKind.Info);",
+   "new": "          logger.Log(\"已配置 Defender 文件夹排除\", Logger.StateKind.Info);"
+  },
+  {
+   "old": "        logger.Log(\"UAC not confirmed by user.\");",
+   "new": "        logger.Log(\"用户未确认 UAC。\");"
+  },
+  {
+   "old": "            ? \"UAC not confirmed by user\"",
+   "new": "            ? \"用户未确认 UAC\""
+  },
+  {
+   "old": "            : $\"Error starting command: {ex.Message}\",",
+   "new": "            : $\"启动命令出错：{ex.Message}\","
+  },
+  {
+   "old": "        logger.Log(\"Error changing exclusion: \" + ex.Message, Logger.StateKind.Error);",
+   "new": "        logger.Log(\"修改排除项出错：\" + ex.Message, Logger.StateKind.Error);"
+  }
+ ]
+}

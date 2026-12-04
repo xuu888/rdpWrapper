@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("RDP Wrapper")]
-[assembly: AssemblyDescription("RDP Wrapper setup and configuration utility")]
+[assembly: AssemblyTitle("RDP 包装器")]
+[assembly: AssemblyDescription("RDP 包装器安装与配置工具")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("rdp-wrapper")]
 [assembly: AssemblyProduct("RDPWrapper")]

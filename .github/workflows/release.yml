@@ -1,0 +1,131 @@
+name: release
+
+# 触发方式：
+#   1) sync-upstream 同步上游后，把上游最新 Release 的 tag 指到新提交并推送 —— push tag 触发本工作流
+#   2) 手动：Actions → release → Run workflow，填入与上游一致的 tag（如 2.16）
+on:
+  push:
+    tags: ['*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '版本标签（与上游 Release 一致，例如 2.16）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 构建 ${{ matrix.platform }} / ${{ matrix.configuration }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - configuration: Release
+            platform: 'Any CPU'
+            exe: rdpWrapper.exe
+          - configuration: ReleaseLite
+            platform: 'Any CPU'
+            exe: rdpWrapper_lite.exe
+          - configuration: Release
+            platform: x64
+            exe: rdpWrapper_x64.exe
+          - configuration: ReleaseLite
+            platform: x64
+            exe: rdpWrapper_x64_lite.exe
+          - configuration: Release
+            platform: x86
+            exe: rdpWrapper_x86.exe
+          - configuration: ReleaseLite
+            platform: x86
+            exe: rdpWrapper_x86_lite.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: nuget/setup-nuget@v2
+      - uses: microsoft/setup-msbuild@v1.1
+        with:
+          msbuild-architecture: x64
+
+      - name: NuGet 还原
+        run: nuget restore rdpWrapper/rdpWrapper.sln
+
+      - name: 编译（关闭上游 Obfuscar PostBuildEvent）
+        run: msbuild rdpWrapper/rdpWrapper.sln /t:Rebuild /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:PostBuildEvent= /p:DebugType=None
+
+      - name: 收集产物
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path rdpWrapper -Recurse -Filter '${{ matrix.exe }}' |
+            Where-Object { $_.FullName -notmatch '\\obj\\' } | Select-Object -First 1
+          if (-not $exe) { throw "未找到 ${{ matrix.exe }}" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item $exe.FullName -Destination (Join-Path dist '${{ matrix.exe }}')
+          Get-ChildItem dist | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe-${{ matrix.platform }}-${{ matrix.configuration }}
+          path: dist/${{ matrix.exe }}
+          if-no-files-found: error
+
+  publish:
+    name: 发布 Release
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: 解析版本标签
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = '${{ inputs.tag }}'
+          if (-not $tag) { $tag = '${{ github.ref_name }}' }
+          Write-Host "版本标签：$tag"
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: 打包（exe 与同名 zip，与上游资产一致）
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -Filter *.exe | ForEach-Object {
+            Compress-Archive -Path $_.FullName -DestinationPath (Join-Path dist ($_.BaseName + '.zip')) -Force
+          }
+          Get-ChildItem dist | Select-Object Name, Length
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Build ${{ steps.ver.outputs.tag }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+          body: |
+            ## RDP Wrapper 中文版（自动汉化构建）
+
+            由本仓库自动完成界面与文档汉化后编译，功能与上游 **[rdp-wrapper/rdpWrapper](https://github.com/rdp-wrapper/rdpWrapper)** 完全一致，只把界面文案换成简体中文。
+
+            ### 下载
+
+            | 文件 | 说明 |
+            | --- | --- |
+            | \`rdpWrapper.exe\` | 64 位系统默认版本（Any CPU） |
+            | \`rdpWrapper_lite.exe\` | 精简版（Any CPU） |
+            | \`rdpWrapper_x64.exe\` / \`rdpWrapper_x64_lite.exe\` | 64 位专用 / 精简版 |
+            | \`rdpWrapper_x86.exe\` / \`rdpWrapper_x86_lite.exe\` | 32 位专用 / 精简版 |
+            | 同名 \`.zip\` | 对应 exe 的压缩包 |
+
+            ### 注意
+
+            - 杀毒软件（含 Defender）常把 RDP Wrapper 误报为威胁，原因见上游说明；建议先把 \`C:\\Program Files\\RDP Wrapper\\\` 加入排除列表，否则程序可能无法启动。
+            - 中文说明见仓库内 [README.zh-CN.md](https://github.com/xuu888/rdpWrapper/blob/master/README.zh-CN.md)。
+          files: |
+            dist/*.exe
+            dist/*.zip

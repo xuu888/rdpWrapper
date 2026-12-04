@@ -1,0 +1,88 @@
+name: sync-upstream
+
+# 每天检查上游 rdp-wrapper/rdpWrapper 是否有新提交：
+#   有 → 重置到上游最新提交，重放 localize/ 里的汉化规则与补丁，强推 master，
+#        并把上游最新 Release 的 tag 指到新提交（push tag 触发 release 工作流重新发布）
+#   无 → 直接结束
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步上游并重放汉化
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - name: 配置 git
+        run: |
+          git config user.name 'rdpWrapper 汉化机器人'
+          git config user.email 'actions@users.noreply.github.com'
+
+      - name: 拉取上游
+        run: |
+          git remote add upstream https://github.com/rdp-wrapper/rdpWrapper.git
+          git fetch --no-tags upstream master
+          git fetch --force --tags origin
+
+      - name: 判断是否有上游更新
+        id: check
+        run: |
+          UP=$(git rev-parse upstream/master)
+          echo "upstream=$UP" >> $GITHUB_OUTPUT
+          if [ -n "$(git rev-parse -q --verify HEAD~1)" ] && [ "$(git rev-parse HEAD~1)" = "$UP" ]; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "上游无新提交，跳过"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "检测到上游变动：$UP"
+          fi
+
+      - name: 重置到上游并重放汉化
+        if: steps.check.outputs.changed == 'true'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          UPSTREAM: ${{ steps.check.outputs.upstream }}
+        run: |
+          git reset --hard "$UPSTREAM"
+          git checkout "$SOURCE_SHA" -- localize README.zh-CN.md .github/workflows
+          python3 localize/apply.py
+          git add -A
+          git status --short
+
+      - name: 提交并推送 master
+        id: push
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git commit -m "汉化：同步上游并重放中文文案"
+          git push --force-with-lease origin HEAD:master
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+
+      - name: 对齐上游最新 Release 标签
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          TAG=$(curl -sS -H 'Accept: application/vnd.github+json' \
+            https://api.github.com/repos/rdp-wrapper/rdpWrapper/releases/latest \
+            | python3 -c 'import sys, json; print(json.load(sys.stdin).get("tag_name") or "")')
+          echo "上游最新 Release 标签：$TAG"
+          if [ -z "$TAG" ]; then echo "上游暂无 Release，跳过"; exit 0; fi
+          if [ "$(git rev-parse -q --verify "refs/tags/$TAG" 2>/dev/null || true)" = "$(git rev-parse HEAD)" ]; then
+            echo "标签 $TAG 已指向当前提交，无需重发"
+            exit 0
+          fi
+          git tag -f "$TAG" HEAD
+          git push --force origin "refs/tags/$TAG"
