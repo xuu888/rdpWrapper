@@ -120,15 +120,15 @@ jobs:
 
             | 文件 | 说明 |
             | --- | --- |
-            | \`rdpWrapper.exe\` | 64 位系统默认版本（Any CPU） |
-            | \`rdpWrapper_lite.exe\` | 精简版（Any CPU） |
-            | \`rdpWrapper_x64.exe\` / \`rdpWrapper_x64_lite.exe\` | 64 位专用 / 精简版 |
-            | \`rdpWrapper_x86.exe\` / \`rdpWrapper_x86_lite.exe\` | 32 位专用 / 精简版 |
-            | 同名 \`.zip\` | 对应 exe 的压缩包 |
+            | `rdpWrapper.exe` | 64 位系统默认版本（Any CPU） |
+            | `rdpWrapper_lite.exe` | 精简版（Any CPU） |
+            | `rdpWrapper_x64.exe` / `rdpWrapper_x64_lite.exe` | 64 位专用 / 精简版 |
+            | `rdpWrapper_x86.exe` / `rdpWrapper_x86_lite.exe` | 32 位专用 / 精简版 |
+            | 同名 `.zip` | 对应 exe 的压缩包 |
 
             ### 注意
 
-            - 杀毒软件（含 Defender）常把 RDP Wrapper 误报为威胁，原因见上游说明；建议先把 \`C:\\Program Files\\RDP Wrapper\\\` 加入排除列表，否则程序可能无法启动。
+            - 杀毒软件（含 Defender）常把 RDP Wrapper 误报为威胁，原因见上游说明；建议先把 `C:\Program Files\RDP Wrapper\` 加入排除列表，否则程序可能无法启动。
             - 中文说明见仓库内 [README.zh-CN.md](https://github.com/xuu888/rdpWrapper/blob/master/README.zh-CN.md)。
           files: |
             dist/*.exe
