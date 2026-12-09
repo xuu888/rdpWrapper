@@ -48,7 +48,7 @@
       this.lblText.Name = "lblText";
       this.lblText.Size = new System.Drawing.Size(112, 28);
       this.lblText.TabIndex = 0;
-      this.lblText.Text = "Enter value:";
+      this.lblText.Text = "请输入数值：";
       // 
       // btnOk
       // 
@@ -60,7 +60,7 @@
       this.btnOk.Name = "btnOk";
       this.btnOk.Size = new System.Drawing.Size(129, 43);
       this.btnOk.TabIndex = 2;
-      this.btnOk.Text = "OK";
+      this.btnOk.Text = "确定";
       this.btnOk.UseVisualStyleBackColor = true;
       // 
       // btnCancel
@@ -72,7 +72,7 @@
       this.btnCancel.Name = "btnCancel";
       this.btnCancel.Size = new System.Drawing.Size(110, 43);
       this.btnCancel.TabIndex = 3;
-      this.btnCancel.Text = "Cancel";
+      this.btnCancel.Text = "取消";
       this.btnCancel.UseVisualStyleBackColor = true;
       // 
       // InputForm

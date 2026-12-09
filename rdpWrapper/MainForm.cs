@@ -12,6 +12,9 @@ namespace rdpWrapper {
 
   internal partial class MainForm : Form {
 
+    private const string AppTitle = "RDP 包装器";
+    private const string CaptionInstall = "安装";
+    private const string CaptionUninstall = "卸载";
     private int oldPort;
     private string wrapperIniLastPath;
     private DateTime wrapperIniLastChecked = DateTime.MinValue;
@@ -34,7 +37,7 @@ namespace rdpWrapper {
       var appArch = Environment.Is64BitProcess ? "x64" : "x86";
       var sysArch = Environment.Is64BitOperatingSystem ? "x64" : "x86";
       var arch = appArch != sysArch ? $"{appArch}/{sysArch}" : appArch;
-      Text = $"{Updater.ApplicationTitle} {arch}";
+      Text = $"{AppTitle} {arch}";
 
       settings = new PersistentSettings();
       settings.Load();
@@ -74,21 +77,21 @@ namespace rdpWrapper {
 
       logger = new Logger();
       logger.OnNewLogEvent += AddToLog;
-      logger.Log($"Application started: {Updater.ApplicationTitle} v{Updater.CurrentVersion} {arch}", Logger.StateKind.Info, false);
+      logger.Log($"程序已启动：{AppTitle} v{Updater.CurrentVersion} {arch}", Logger.StateKind.Info, false);
 
       wrapper = new Wrapper(logger);
 
       rgNLAOptions.Items.AddRange([
-        "GUI Authentication Only",
-        "Default RDP Authentication",
-        "Network Level Authentication"
+        "仅图形界面身份验证",
+        "默认 RDP 身份验证",
+        "网络级身份验证（NLA）"
       ]);
       rgShadowOptions.Items.AddRange([
-        "Disable Shadowing",
-        "Full access with user's permission",
-        "Full access without permission",
-        "View only with user's permission",
-        "View only without permission"
+        "禁用会话影子",
+        "经用户允许的完全控制",
+        "未经允许的完全控制",
+        "经用户允许的仅查看",
+        "未经允许的仅查看"
       ]);
 
       refreshTimer = new Timer();
@@ -141,14 +144,14 @@ namespace rdpWrapper {
 
                 if (!createNewRule) {
                   fwPolicy.Rules.Add(inboundRule);
-                  logger.Log($"Firewall rule added for port {newPort}", Logger.StateKind.Info);
+                  logger.Log($"已为端口 {newPort} 添加防火墙规则", Logger.StateKind.Info);
                 }
                 else {
-                  logger.Log($"Firewall rule updated to use port {newPort}", Logger.StateKind.Info);
+                  logger.Log($"防火墙规则已更新为使用端口 {newPort}", Logger.StateKind.Info);
                 }
               }
               catch (Exception ex) {
-                logger.Log($"Error configuring firewall: " + ex.Message, Logger.StateKind.Error);
+                logger.Log($"配置防火墙出错：" + ex.Message, Logger.StateKind.Error);
               }
             }
             oldPort = wrapper.RdpPort = newPort;
@@ -183,13 +186,13 @@ namespace rdpWrapper {
       Updater.Subscribe(
         (message, isError) => {
           if (InvokeRequired)
-            Invoke(new Action(() => MessageBox.Show(message, Updater.ApplicationName, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information)));
+            Invoke(new Action(() => MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information)));
           else
-            MessageBox.Show(message, Updater.ApplicationName, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+            MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, isError ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
         },
         message => InvokeRequired
-          ? (bool)Invoke(new Func<bool>(() => MessageBox.Show(this, message, Updater.ApplicationName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK))
-          : MessageBox.Show(this, message, Updater.ApplicationName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK,
+          ? (bool)Invoke(new Func<bool>(() => MessageBox.Show(this, message, AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK))
+          : MessageBox.Show(this, message, AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK,
         () => { btnClose_Click(null, EventArgs.Empty); }
       );
     }
@@ -240,7 +243,7 @@ namespace rdpWrapper {
 
     private void RefreshSystemSettings() {
       try {
-        logger.Log("Retrieving system configuration...");
+        logger.Log("正在读取系统配置...");
 
         cbxSingleSessionPerUser.Checked = wrapper.SingleSessionPerUser;
         cbxAllowTSConnections.Checked = wrapper.AllowTsConnections;
@@ -265,12 +268,12 @@ namespace rdpWrapper {
         cbxAllowVideoCapture.Checked = wrapper.AllowClientVideoCapture;
         cbxAllowPnp.Checked = wrapper.AllowPnpRedirect;
 
-        logger.Log(" Done", Logger.StateKind.Info, false);
+        logger.Log(" 完成", Logger.StateKind.Info, false);
       }
       catch (Exception ex) {
-        var message = "Error loading settings: " + ex.Message;
+        var message = "加载设置出错：" + ex.Message;
         logger.Log(message, Logger.StateKind.Error);
-        //MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
       }
     }
 
@@ -290,12 +293,23 @@ namespace rdpWrapper {
           themeMenuItem.DropDownItems.Add(new ToolStripSeparator());
           return null;
         }
-        var item = new ToolStripRadioButtonMenuItem(title, null, onClick);
+        var item = new ToolStripRadioButtonMenuItem(ThemeCaption(title), null, onClick);
         themeMenuItem.DropDownItems.Add(item);
         return item;
       }, null, ThemeSupport.CurrentId, themesResources);
       if (currentItem != null)
         currentItem.Checked = true;
+    }
+
+    // 主题菜单项由 SergiyE.Common.UI 依赖生成，这里只做显示名映射
+    private static string ThemeCaption(string title) {
+      switch (title) {
+        case "Light": return "浅色";
+        case "Dark": return "深色";
+        case "Auto": return "自动";
+        case "System": return "跟随系统";
+        default: return title;
+      }
     }
 
     protected override void OnHandleCreated(EventArgs e) {
@@ -310,9 +324,9 @@ namespace rdpWrapper {
         wrapper.RestartService();
       }
       catch (Exception ex) {
-        var message = "Error restarting service: " + ex.Message;
+        var message = "重启服务出错：" + ex.Message;
         logger.Log(message, Logger.StateKind.Error);
-        MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
       }
       finally {
         SetControlsState(true);
@@ -325,16 +339,16 @@ namespace rdpWrapper {
       var wrapperInstalled = wrapper.CheckWrapperInstalled();
       switch (wrapperInstalled) {
         case WrapperInstalledState.Unknown:
-          lblWrapperStateValue.Text = "Unknown";
+          lblWrapperStateValue.Text = "未知";
           lblWrapperStateValue.ForeColor = Theme.Current.InfoColor;
           uninstallMenuItem.Enabled = installMenuItem.Enabled = btnInstall.Enabled = btnInstall.Visible = false;
           break;
         case WrapperInstalledState.NotInstalled:
-          lblWrapperStateValue.Text = "Not installed";
+          lblWrapperStateValue.Text = "未安装";
           lblWrapperStateValue.ForeColor = Theme.Current.InfoColor;
           installMenuItem.Enabled = btnInstall.Enabled = btnInstall.Visible = true;
           uninstallMenuItem.Enabled = false;
-          btnInstall.Text = "Install";
+          btnInstall.Text = CaptionInstall;
           break;
         case WrapperInstalledState.RdpWrap:
           lblWrapperStateValue.Text = "RdpWrap";
@@ -353,10 +367,10 @@ namespace rdpWrapper {
           }
           installMenuItem.Enabled = false;
           uninstallMenuItem.Enabled = btnInstall.Enabled = btnInstall.Visible = true;
-          btnInstall.Text = "Uninstall";
+          btnInstall.Text = CaptionUninstall;
           break;
         case WrapperInstalledState.ThirdParty:
-          lblWrapperStateValue.Text = "3rd-party";
+          lblWrapperStateValue.Text = "第三方";
           lblWrapperStateValue.ForeColor = Theme.Current.WarnColor;
           uninstallMenuItem.Enabled = installMenuItem.Enabled = btnInstall.Enabled = btnInstall.Visible = false;
           break;
@@ -368,56 +382,56 @@ namespace rdpWrapper {
           wrapperIniLastPath = null;
           installMenuItem.Enabled = false;
           uninstallMenuItem.Enabled = btnInstall.Enabled = btnInstall.Visible = true;
-          btnInstall.Text = "Uninstall";
+          btnInstall.Text = CaptionUninstall;
           break;
       }
 
       switch (wrapper.GetServiceState()) {
         case ServiceControllerStatus.Stopped:
-          lblServiceStateValue.Text = "Stopped";
+          lblServiceStateValue.Text = "已停止";
           lblServiceStateValue.ForeColor = Theme.Current.WarnColor;
           break;
         case ServiceControllerStatus.StartPending:
-          lblServiceStateValue.Text = "Starting..";
+          lblServiceStateValue.Text = "正在启动...";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
         case ServiceControllerStatus.StopPending:
-          lblServiceStateValue.Text = "Stopping...";
+          lblServiceStateValue.Text = "正在停止...";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
         case ServiceControllerStatus.Running:
-          lblServiceStateValue.Text = "Running";
+          lblServiceStateValue.Text = "运行中";
           lblServiceStateValue.ForeColor = Theme.Current.MessageColor;
           break;
         case ServiceControllerStatus.ContinuePending:
-          lblServiceStateValue.Text = "Resuming...";
+          lblServiceStateValue.Text = "正在恢复...";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
         case ServiceControllerStatus.PausePending:
-          lblServiceStateValue.Text = "Suspending...";
+          lblServiceStateValue.Text = "正在挂起...";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
         case ServiceControllerStatus.Paused:
-          lblServiceStateValue.Text = "Suspended";
+          lblServiceStateValue.Text = "已挂起";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
         default:
-          lblServiceStateValue.Text = "Unknown";
+          lblServiceStateValue.Text = "未知";
           lblServiceStateValue.ForeColor = Theme.Current.ForegroundColor;
           break;
       }
 
       if (WinStationHelper.IsListenerWorking()){
-        lblListenerStateValue.Text = "Listening";
+        lblListenerStateValue.Text = "正在侦听";
         lblListenerStateValue.ForeColor = Theme.Current.MessageColor;
       }
       else {
-        lblListenerStateValue.Text = "Not listening";
+        lblListenerStateValue.Text = "未侦听";
         lblListenerStateValue.ForeColor = Theme.Current.WarnColor;
       }
 
       if (wrapper.WrapperPath.IsNullOrEmpty() || !File.Exists(wrapper.WrapperPath)) {
-        lblWrapperVersion.Text = "N/A";
+        lblWrapperVersion.Text = "不可用";
         lblWrapperVersion.ForeColor = Theme.Current.WarnColor;
       }
       else {
@@ -427,7 +441,7 @@ namespace rdpWrapper {
       }
 
       if (!File.Exists(wrapper.TermSrvFile)) {
-        txtServiceVersion.Text = "N/A";
+        txtServiceVersion.Text = "不可用";
         txtServiceVersion.ForeColor = Theme.Current.WarnColor;
       }
       else {
@@ -444,7 +458,7 @@ namespace rdpWrapper {
         if (checkSupported is true) {
           if (versionInfo.FileMajorPart == 6 && versionInfo.FileMinorPart == 0 ||
               versionInfo.FileMajorPart == 6 && versionInfo.FileMinorPart == 1) {
-            lblSupported.Text = "[supported partially]";
+            lblSupported.Text = "[部分支持]";
             lblSupported.ForeColor = Theme.Current.InfoColor;
           }
           else {
@@ -460,16 +474,16 @@ namespace rdpWrapper {
               }
             }
             if (wrapperIniLastSupported) {
-              lblSupported.Text = "[fully supported]";
+              lblSupported.Text = "[完全支持]";
               lblSupported.ForeColor = Theme.Current.MessageColor;
               return;
             }
           }
-          lblSupported.Text = "[not supported]";
+          lblSupported.Text = "[不支持]";
           lblSupported.ForeColor = Theme.Current.WarnColor;
         }
         else if (!checkSupported.HasValue) {
-          lblSupported.Text = "[supported]";
+          lblSupported.Text = "[支持]";
           lblSupported.ForeColor = Theme.Current.MessageColor;
         }
       }
@@ -479,28 +493,28 @@ namespace rdpWrapper {
       try {
         SetControlsState(false);
         addUserToolStripMenuItem.Enabled = false;
-        if (InputForm.GetValue(Updater.ApplicationName, "Please enter the 'User name':", out var userName) == DialogResult.OK) {
+        if (InputForm.GetValue(AppTitle, "请输入“用户名”：", out var userName) == DialogResult.OK) {
           using (var usersManager = new LocalUsersManager(logger)) {
             if (usersManager.GetRemoteDesktopUsers().Any(u => u.Equals(userName, StringComparison.OrdinalIgnoreCase))) {
-              MessageBox.Show($"User '{userName}' is already a member of 'Remote Desktop Users' group.", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+              MessageBox.Show($"用户“{userName}”已经是“Remote Desktop Users”组的成员。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else {
               // the password of an existing user is kept: only a new user gets the one entered here
               var user = usersManager.FindUser(userName);
               if (user == null) {
-                if (InputForm.GetValue(Updater.ApplicationName, "Please enter the 'Password':", out var password, true) != DialogResult.OK)
+                if (InputForm.GetValue(AppTitle, "请输入“密码”：", out var password, true) != DialogResult.OK)
                   return;
                 user = usersManager.CreateUser(userName, password);
               }
               usersManager.EnsureUserInRemoteDesktopUsers(user);
-              MessageBox.Show($"User '{user.Name}' is a member of 'Remote Desktop Users' group.", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+              MessageBox.Show($"用户“{user.Name}”是“Remote Desktop Users”组的成员。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
           }
         }
       }
       catch (Exception ex) {
         logger.Log(ex.Message, Logger.StateKind.Error);
-        MessageBox.Show(ex.Message, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
       }
       finally {
         SetControlsState(true);
@@ -512,25 +526,25 @@ namespace rdpWrapper {
       try {
         SetControlsState(false);
         fixMSUserMenuItem.Enabled = false;
-        if (InputForm.GetValue(Updater.ApplicationName, "Enter MS account 'User name':", out var userName) == DialogResult.OK) {
+        if (InputForm.GetValue(AppTitle, "输入 Microsoft 账户的“用户名”：", out var userName) == DialogResult.OK) {
           var process = Process.Start("runAs", $"/u:{userName} \"{Updater.CurrentFileLocation}\"");
           if (process != null) {
             if (!process.WaitForExit(60000)) {
               process.Kill();
-              MessageBox.Show("The password was not entered in time.", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+              MessageBox.Show("未在规定时间内输入密码。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
               return;
             }
             if (process.ExitCode == 0) {
-              MessageBox.Show("Action completed successfully!", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+              MessageBox.Show("操作已成功完成！", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
               return;
             }
           }
-          MessageBox.Show("Oops, something went wrong. Please try again later.", Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+          MessageBox.Show("操作未能完成，请稍后重试。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
       }
       catch (Exception ex) {
         logger.Log(ex.Message, Logger.StateKind.Error);
-        MessageBox.Show(ex.Message, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
       }
       finally {
         SetControlsState(true);
@@ -552,7 +566,7 @@ namespace rdpWrapper {
       var width = Screen.PrimaryScreen.Bounds.Width * 2 / 3;
       var height = Screen.PrimaryScreen.Bounds.Height * 2 / 3;
       var arguments = $"/v:127.0.0.2:{oldPort} /w:{width} /h:{height}";
-      if (MessageBox.Show("Test as public connection? (Passwords and bitmaps aren't cached)", Updater.ApplicationTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK) {
+      if (MessageBox.Show("是否以公共连接方式测试？（密码和位图不会被缓存）", AppTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK) {
         arguments += " /public";
       }
       //https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc
@@ -563,10 +577,10 @@ namespace rdpWrapper {
       try {
         SetControlsState(false);
 #if LITEVERSION
-        MessageBox.Show("No need for Ini file with TermWrap.", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+        MessageBox.Show("使用 TermWrap 时无需 Ini 文件。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 #else
         wrapper.GenerateIniFile(wrapperIniLastPath, true, (message) =>
-          MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error)
+          MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error)
         );
 #endif
       }
@@ -579,10 +593,10 @@ namespace rdpWrapper {
       try {
         SetControlsState(false);
 #if LITEVERSION
-        MessageBox.Show("No Ini file available with TermWrap.", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+        MessageBox.Show("使用 TermWrap 时没有可用的 Ini 文件。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 #else
         if (!File.Exists(wrapperIniLastPath)) {
-          MessageBox.Show($"File '{wrapperIniLastPath}' not found.", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+          MessageBox.Show($"未找到文件“{wrapperIniLastPath}”。", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
           return;
         }
 
@@ -629,10 +643,10 @@ namespace rdpWrapper {
       var operation = btnInstall.Text;
       SetControlsState(false);
       try {
-        if (operation == "Install") {
+        if (operation == CaptionInstall) {
           wrapper.Install(preferredWrapper, addDefenderExclusion.Value);
           if (showAntivirusWarn.Value) {
-            MessageBox.Show($"Wrapper was installed in folder: '{wrapper.WrapperFolderPath}'\nYour antivirus software might block or interfere with wrapper folder.\nPlease verify that it is included in the exclusion list!", Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            MessageBox.Show($"包装器已安装到文件夹：“{wrapper.WrapperFolderPath}”\n杀毒软件可能拦截或干扰该文件夹。\n请确认该文件夹已加入排除列表！", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
           }
         }
         else {
@@ -640,9 +654,9 @@ namespace rdpWrapper {
         }
       }
       catch (Exception ex) {
-        var message = $"Failed to {operation}: {ex.Message}";
+        var message = $"操作“{operation}”失败：{ex.Message}";
         logger.Log(message, Logger.StateKind.Error);
-        MessageBox.Show(message, Updater.ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
       }
       finally {
         SetControlsState(true);

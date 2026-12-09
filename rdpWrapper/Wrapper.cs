@@ -429,7 +429,7 @@ namespace rdpWrapper {
       finally {
         // a failure of the action is reported as it is; the failure to start is in the log then
         if (wasRunning && !StartAgain() && completed)
-          throw new InvalidOperationException($"Failed to start {RdpServiceName} again, see the log.");
+          throw new InvalidOperationException($"无法重新启动服务 {RdpServiceName}，详见日志。");
       }
     }
 
@@ -445,7 +445,7 @@ namespace rdpWrapper {
           return true;
         }
         catch (Exception ex) {
-          logger.Log($"Failed to start {RdpServiceName} (attempt {attempt} of {StartAttempts}): {ex.Message}", Logger.StateKind.Error);
+          logger.Log($"启动服务 {RdpServiceName} 失败（第 {attempt}/{StartAttempts} 次）：{ex.Message}", Logger.StateKind.Error);
           if (attempt < StartAttempts)
             Thread.Sleep(TimeSpan.FromSeconds(5));
         }
@@ -463,7 +463,7 @@ namespace rdpWrapper {
       string zydis = null;
       var generated = false;
       try {
-        logger.Log("Generating config...");
+        logger.Log("正在生成配置...");
         var workingDir = Path.GetTempPath();
         iniFile = ExtractResourceFile(RdpWrapIniName, workingDir, true);
         offsetFinder = ExtractResourceFile("RDPWrapOffsetFinder.exe", workingDir, true, true);
@@ -472,15 +472,15 @@ namespace rdpWrapper {
         p.WaitForExit();
         generated = p.ExitCode == 0;
         if (generated) {
-          logger.Log(" Done", Logger.StateKind.Info, false);
+          logger.Log(" 完成", Logger.StateKind.Info, false);
         }
         else {
-          logger.Log(" Error", Logger.StateKind.Error, false);
-          onError?.Invoke($"Failed to generate config: offset finder exited with code {p.ExitCode}.");
+          logger.Log(" 失败", Logger.StateKind.Error, false);
+          onError?.Invoke($"生成配置失败：偏移查找器退出码为 {p.ExitCode}。");
         }
       }
       catch (Exception ex) {
-        var message = "Failed to generate config: " + ex.Message;
+        var message = "生成配置失败：" + ex.Message;
         logger.Log(message, Logger.StateKind.Error);
         onError?.Invoke(message);
       }
@@ -509,7 +509,7 @@ namespace rdpWrapper {
           Replace();
       }
       catch (Exception ex) {
-        var message = "Failed to update config: " + ex.Message;
+        var message = "更新配置失败：" + ex.Message;
         logger.Log(message, Logger.StateKind.Error);
         onError?.Invoke(message);
       }
@@ -520,7 +520,7 @@ namespace rdpWrapper {
       //Uninstall();
       // done while the service still runs: the exclusion may wait for the confirmation of UAC
       Directory.CreateDirectory(WrapperFolderPath);
-      logger.Log("Folder created: " + WrapperFolderPath);
+      logger.Log("已创建文件夹：" + WrapperFolderPath);
 
       AddDirectorySecurity(WrapperFolderPath, [
         "S-1-5-18", // Local System account
@@ -538,25 +538,25 @@ namespace rdpWrapper {
         switch (wrapToInstall) {
           case SupportedWrappers.TermWrap:
             wrapPath = ExtractResourceFile(TermWrapDllName, WrapperFolderPath, true, true);
-            logger.Log("Extracted TermWrap.dll -> " + wrapPath);
+            logger.Log("已解压 TermWrap.dll -> " + wrapPath);
             var zydis = ExtractResourceFile(ZydisDllName, WrapperFolderPath, true, true);
-            logger.Log("Extracted zydis.dll -> " + zydis);
+            logger.Log("已解压 zydis.dll -> " + zydis);
             if (Environment.Is64BitOperatingSystem) {
               var umWrap = ExtractResourceFile(UmWrapDllName, WrapperFolderPath, true, true);
-              logger.Log("Extracted umWrap.dll -> " + umWrap);
+              logger.Log("已解压 umWrap.dll -> " + umWrap);
               var endpWrap = ExtractResourceFile(EndpWrapDllName, WrapperFolderPath, true, true);
-              logger.Log("Extracted endpWrap.dll -> " + endpWrap);
+              logger.Log("已解压 endpWrap.dll -> " + endpWrap);
             }
 
             break;
 #if !LITEVERSION
           case SupportedWrappers.RdpWrap:
             wrapPath = ExtractResourceFile(RdpWrapDllName, WrapperFolderPath, true, true);
-            logger.Log("Extracted rdpWrap.dll -> " + wrapPath);
+            logger.Log("已解压 rdpWrap.dll -> " + wrapPath);
             break;
 #endif
           default:
-            throw new NotSupportedException($"Wrapper of type '{wrapToInstall}' is not supported.");
+            throw new NotSupportedException($"不支持类型为“{wrapToInstall}”的包装器。");
         }
 
 #if !LITEVERSION
@@ -564,28 +564,28 @@ namespace rdpWrapper {
           GenerateIniFile(Path.Combine(WrapperFolderPath, RdpWrapIniName), restartService: false);
         }
 #endif
-        logger.Log("Configuring service library...");
+        logger.Log("正在配置服务库...");
         using (var baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, registryView)) {
           using (var reg = baseKey.OpenSubKey(RegTermServiceKey + "\\Parameters", writable: true)) {
             if (reg == null)
-              throw new InvalidOperationException($"Registry key 'HKLM\\{RegTermServiceKey}\\Parameters' not found.");
+              throw new InvalidOperationException($"未找到注册表项“HKLM\\{RegTermServiceKey}\\Parameters”。");
             reg.SetValue("ServiceDll", wrapPath, RegistryValueKind.ExpandString);
           }
         }
-        logger.Log(" Done", Logger.StateKind.Info, false);
+        logger.Log(" 完成", Logger.StateKind.Info, false);
       });
     }
 
     internal void Uninstall() {
-      logger.Log("Resetting service library...");
+      logger.Log("正在重置服务库...");
       using (var baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, registryView)) {
         using (var reg = baseKey.OpenSubKey(RegTermServiceKey + "\\Parameters", writable: true)) {
           if (reg == null)
-            throw new InvalidOperationException($"Registry key 'HKLM\\{RegTermServiceKey}\\Parameters' not found.");
+            throw new InvalidOperationException($"未找到注册表项“HKLM\\{RegTermServiceKey}\\Parameters”。");
           reg.SetValue("ServiceDll", @"%SystemRoot%\System32\termsrv.dll", RegistryValueKind.ExpandString);
         }
       }
-      logger.Log(" Done", Logger.StateKind.Info, false);
+      logger.Log(" 完成", Logger.StateKind.Info, false);
       WithServiceStopped(() => {
         try {
           if (Directory.Exists(WrapperFolderPath)) {
@@ -593,11 +593,11 @@ namespace rdpWrapper {
               RemoveFile(file);
             try {
               Directory.Delete(WrapperFolderPath, true);
-              logger.Log("Removed folder: " + WrapperFolderPath);
+              logger.Log("已移除文件夹：" + WrapperFolderPath);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) {
               DeleteOnReboot(WrapperFolderPath);
-              logger.Log("Folder will be removed after reboot: " + WrapperFolderPath);
+              logger.Log("文件夹将在重启后移除：" + WrapperFolderPath);
             }
           }
         }
@@ -688,13 +688,13 @@ namespace rdpWrapper {
       for (var i = 1; File.Exists(aside); i++)
         aside = $"{filePath}.{i}.old";
       File.Move(filePath, aside);
-      logger.Log($"File is in use, moved to '{aside}' and will be removed after reboot");
+      logger.Log($"文件正在使用中，已移动为“{aside}”，将在重启后删除");
       DeleteOnReboot(aside);
     }
 
     private void DeleteOnReboot(string path) {
       if (!MoveFileEx(path, null, MoveFileDelayUntilReboot))
-        logger.Log($"Failed to schedule removal of '{path}' (code {Marshal.GetLastWin32Error()}).", Logger.StateKind.Error);
+        logger.Log($"无法安排删除“{path}”（错误码 {Marshal.GetLastWin32Error()}）。", Logger.StateKind.Error);
     }
 
     private bool SafeDeleteFile(string filePath, bool logErrors = true) {
@@ -746,11 +746,11 @@ namespace rdpWrapper {
         var output = process.StandardOutput.ReadToEnd();
         process.WaitForExit();
         var isActive = output.Trim().Equals("True", StringComparison.OrdinalIgnoreCase);
-        logger.Log("Defender is " + (isActive ? "active" : "not active"));
+        logger.Log("Defender 状态：" + (isActive ? "已启用" : "未启用"));
         return isActive;
       }
       catch (Exception ex) {
-        logger.Log("Error checking is defender active: " + ex.Message, Logger.StateKind.Error);
+        logger.Log("检查 Defender 状态出错：" + ex.Message, Logger.StateKind.Error);
         return false;
       }
     }
@@ -771,7 +771,7 @@ namespace rdpWrapper {
             .Select(p => p.Trim()).Any(p => string.Equals(p, folderPath, StringComparison.OrdinalIgnoreCase));
       }
       catch (Exception ex) {
-        logger.Log("Error checking is folder excluded: " + ex.Message, Logger.StateKind.Error);
+        logger.Log("检查文件夹排除状态出错：" + ex.Message, Logger.StateKind.Error);
         return false;
       }
     }
@@ -787,21 +787,21 @@ namespace rdpWrapper {
         if (process != null) {
           process.WaitForExit();
           if (process.ExitCode != 0) return false;
-          logger.Log("Defender folder exclusion configured", Logger.StateKind.Info);
+          logger.Log("已配置 Defender 文件夹排除", Logger.StateKind.Info);
           return true;
         }
-        logger.Log("UAC not confirmed by user.");
+        logger.Log("用户未确认 UAC。");
         return false;
       }
       catch (System.ComponentModel.Win32Exception ex) {
         logger.Log(ex.NativeErrorCode == 1223
-            ? "UAC not confirmed by user"
-            : $"Error starting command: {ex.Message}",
+            ? "用户未确认 UAC"
+            : $"启动命令出错：{ex.Message}",
           Logger.StateKind.Error);
         return false;
       }
       catch (Exception ex) {
-        logger.Log("Error changing exclusion: " + ex.Message, Logger.StateKind.Error);
+        logger.Log("修改排除项出错：" + ex.Message, Logger.StateKind.Error);
         return false;
       }
     }
