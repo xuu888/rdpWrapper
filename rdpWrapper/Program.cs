@@ -8,6 +8,7 @@ using System.Windows.Forms;
 namespace rdpWrapper {
   internal static class Program {
 
+    private const string AppTitle = "RDP 包装器";
     private const int CodeException = -1;
     private const int CodeOk = 0;
     private const int CodeInvalidArgs = 1;
@@ -57,12 +58,12 @@ namespace rdpWrapper {
         }
         else {
           if (fixAction != null) {
-            if (MessageBox.Show(errorMessage, Updater.ApplicationName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) {
+            if (MessageBox.Show(errorMessage, AppTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) {
               fixAction();
             }
           }
           else {
-            MessageBox.Show(errorMessage, Updater.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(errorMessage, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
           }
         }
         Environment.Exit(0);
@@ -70,7 +71,7 @@ namespace rdpWrapper {
 
       if (WinApiHelper.CheckRunningInstances(true, true)) {
         // fallback
-        MessageBox.Show($"{Updater.ApplicationName} is already running.", Updater.ApplicationName,
+        MessageBox.Show($"本程序已在运行。", AppTitle,
           MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
         return;
       }
@@ -102,11 +103,11 @@ namespace rdpWrapper {
           case "-x":
             //start UI as a new separate process
             Process.Start(typeof(Program).Assembly.Location, offline ? OfflineArg : string.Empty);
-            logger.Log("Started UI in a new process", Logger.StateKind.Info);
+            logger.Log("已在新的进程中启动界面", Logger.StateKind.Info);
             break;
           case "-generate": {
 #if LITEVERSION
-            logger.Log("No need for Ini file with TermWrap.");
+            logger.Log("使用 TermWrap 时无需 Ini 文件。");
 #else
             //todo: check wrapper installed & wrapper is RdpWrap -> generate new Ini
             var wrapper = new Wrapper(logger);
@@ -144,7 +145,7 @@ namespace rdpWrapper {
         }
       }
       catch (Exception ex) {
-        logger.Log("Error: " + ex.Message, Logger.StateKind.Error);
+        logger.Log("错误：" + ex.Message, Logger.StateKind.Error);
         result = CodeException;
       }
       finally {
